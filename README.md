@@ -44,7 +44,7 @@ P3                    # Format PPM version texte
 
 | Rôle | Membre | Matricule | Tâches Principales |
 |------|---------|-----------|-------------------|
-| **Leader** | [Ton Nom] | [Ton Matricule] | Coordination, structure données, intégration |
+| **Leader** | MATAGNE DASSE PRESLIE CHANEL | 23V2294 | Coordination, structure données, intégration |
 | **Développeur 2** | HENDRIX MENOUNGA LEGRAND | 24G2579 | Lecture/écriture fichiers PPM |
 | **Développeur 3** | OUMAROU MVONGO CALEB ISRAEL | 24G2771 | Commandes de base (dom, gris, size, neg) |
 | **Développeur 4** | VAMI NEGUEM YVO FREED | 24F2658 | Découpage et filtre médian |
@@ -160,5 +160,7 @@ ppmviewer> quit
 
 </div>
 **Projet académique** - INF231 : Technique de Conception d'Algorithmes et Structures de Données  
+
 **Coordinateur** : Pr Melatagia Yonta - Université de Yaoundé 1  
+
 **Année académique** : 2025-2026
