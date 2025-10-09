@@ -135,6 +135,35 @@ ppmviewer> quit
 
 ---
 
+## 🧪 Exemple de test pour `fil` et `cut`
+
+```text
+╔══════════════════════════════════════════════════════════════╗
+║          📷  PPM IMAGE PROCESSOR  📷                         ║
+╠══════════════════════════════════════════════════════════════╣
+║  Projet INF231 - Université de Yaoundé 1                    ║
+║  Équipe de développement 2025-2026                          ║
+╚══════════════════════════════════════════════════════════════╝
+
+Tapez 'help' pour voir les commandes disponibles
+Tapez 'quit' pour quitter
+
+ppmviewer > fil ../src/images/input/test.ppm ../src/images/output/test_fil.ppm
+✅ Fichier créé: ../src/images/output/test_fil.ppm
+opération effectuée
+
+ppmviewer > cut ../src/images/input/test.ppm 1 2 1 2 ../src/images/output/test_cut.ppm
+✅ Fichier créé: ../src/images/output/test_cut.ppm
+opération effectuée
+
+ppmviewer > quit 
+Au revoir! 👋
+```
+
+Astuce: depuis le dossier `ppm-viewer/`, les chemins d'exemple utilisent `../src/...`.
+
+---
+
 ##  **Problèmes Courants & Solutions**
 
 | Problème | Solution |
