@@ -87,15 +87,15 @@ P3                    # Format PPM version texte
 
 ```
 ppm-viewer/
+├── images/
+│   ├── input/                 # Images sources pour tests
+│   └── output/                # Images générées par l'application
 ├── src/
 │   ├── main.c                 # Interface utilisateur principale
 │   ├── image.h                # Structures Image/Pixel et prototypes
 │   ├── ppm_io.c               # Gestion lecture/écriture PPM
 │   ├── operations.c           # Implémentation des commandes de base
 │   └── filters.c              # Algorithmes de découpage et filtres
-├── images/
-│   ├── input/                 # Images sources pour tests
-│   └── output/                # Images générées par l'application
 ├── Makefile                   # Système de compilation
 └── README.md
 ```
@@ -148,19 +148,19 @@ ppmviewer> quit
 Tapez 'help' pour voir les commandes disponibles
 Tapez 'quit' pour quitter
 
-ppmviewer > fil ../src/images/input/test.ppm ../src/images/output/test_fil.ppm
-✅ Fichier créé: ../src/images/output/test_fil.ppm
+ppmviewer > fil images/input/test.ppm images/output/test_fil.ppm
+✅ Fichier créé: images/output/test_fil.ppm
 opération effectuée
 
-ppmviewer > cut ../src/images/input/test.ppm 1 2 1 2 ../src/images/output/test_cut.ppm
-✅ Fichier créé: ../src/images/output/test_cut.ppm
+ppmviewer > cut images/input/test.ppm 1 2 1 2 images/output/test_cut.ppm
+✅ Fichier créé: images/output/test_cut.ppm
 opération effectuée
 
 ppmviewer > quit 
 Au revoir! 👋
 ```
 
-Astuce: depuis le dossier `ppm-viewer/`, les chemins d'exemple utilisent `../src/...`.
+Astuce: depuis le dossier `ppm-viewer/`, utilisez les chemins `images/...` pour vos entrées/sorties.
 
 ---
 
