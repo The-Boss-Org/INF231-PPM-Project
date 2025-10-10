@@ -148,6 +148,12 @@ void display_help() {
     
     printf("🚪 quit\n");
     printf("   Quitte le programme\n\n");
+
+    printf("🧪 test\n");
+    printf("   Lance la suite de tests internes\n\n");
+
+    printf("✨ clear\n");
+    printf("   Efface l'écran\n\n");
 }
 
 /**
@@ -376,6 +382,18 @@ int parse_command(char* command) {
         return SUCCESS;
     }
     
+    // Commande: test
+    if (strcmp(token, "test") == 0) {
+        test_median_calculation();
+        return SUCCESS;
+    }
+
+    // Commande: clear
+    if (strcmp(token, "clear") == 0) {
+        system("cls || clear"); // Commande pour Windows et Linux/macOS
+        return SUCCESS;
+    }
+
     // Commande inconnue
     fprintf(stderr, ERR_INVALID_COMMAND);
     printf("Tapez 'help' pour voir les commandes disponibles\n");
