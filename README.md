@@ -87,15 +87,15 @@ P3                    # Format PPM version texte
 
 ```
 ppm-viewer/
+├── images/
+│   ├── input/                 # Images sources pour tests
+│   └── output/                # Images générées par l'application
 ├── src/
 │   ├── main.c                 # Interface utilisateur principale
 │   ├── image.h                # Structures Image/Pixel et prototypes
 │   ├── ppm_io.c               # Gestion lecture/écriture PPM
 │   ├── operations.c           # Implémentation des commandes de base
 │   └── filters.c              # Algorithmes de découpage et filtres
-├── images/
-│   ├── input/                 # Images sources pour tests
-│   └── output/                # Images générées par l'application
 ├── Makefile                   # Système de compilation
 └── README.md
 ```
@@ -132,6 +132,35 @@ ppmviewer> quit
 2. **Lancez** l'application : `./ppmviewer`
 3. **Testez** les commandes une par une
 4. **Vérifiez** les résultats dans `images/output/`
+
+---
+
+## 🧪 Exemple de test pour `fil` et `cut`
+
+```text
+╔══════════════════════════════════════════════════════════════╗
+║          📷  PPM IMAGE PROCESSOR  📷                         ║
+╠══════════════════════════════════════════════════════════════╣
+║  Projet INF231 - Université de Yaoundé 1                    ║
+║  Équipe de développement 2025-2026                          ║
+╚══════════════════════════════════════════════════════════════╝
+
+Tapez 'help' pour voir les commandes disponibles
+Tapez 'quit' pour quitter
+
+ppmviewer > fil images/input/test.ppm images/output/test_fil.ppm
+✅ Fichier créé: images/output/test_fil.ppm
+opération effectuée
+
+ppmviewer > cut images/input/test.ppm 1 2 1 2 images/output/test_cut.ppm
+✅ Fichier créé: images/output/test_cut.ppm
+opération effectuée
+
+ppmviewer > quit 
+Au revoir! 👋
+```
+
+Astuce: depuis le dossier `ppm-viewer/`, utilisez les chemins `images/...` pour vos entrées/sorties.
 
 ---
 

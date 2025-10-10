@@ -98,6 +98,21 @@ Image* copy_image(const Image* src) {
 }
 
 // ============================================================================
+// OUTILS D'INTERPRÉTATION DE CHEMINS
+// ============================================================================
+
+/**
+ * @brief Remplace les backslashes Windows par des slashes Unix pour supporter
+ *        des chemins saisis comme "..\\mesimages\\test1.ppm".
+ */
+static void normalize_path(char* path) {
+    if (!path) return;
+    for (char* p = path; *p; ++p) {
+        if (*p == '\\') *p = '/';
+    }
+}
+
+// ============================================================================
 // INTERFACE UTILISATEUR
 // ============================================================================
 
@@ -222,6 +237,7 @@ int parse_command(char* command) {
     // Commande: size <fichier.ppm>
     if (strcmp(token, "size") == 0) {
         char* filename = strtok(NULL, " ");
+        normalize_path(filename);
         if (!filename || !validate_ppm_file(filename)) {
             fprintf(stderr, ERR_INVALID_PARAMS);
             printf("Usage: size <fichier.ppm>\n");
@@ -241,51 +257,25 @@ int parse_command(char* command) {
         char* channel_str = strtok(NULL, " ");
         char* value_str = strtok(NULL, " ");
         char* filename = strtok(NULL, " ");
-        
+
+        normalize_path(filename);
         if (!channel_str || !value_str || !filename || !validate_ppm_file(filename)) {
             fprintf(stderr, ERR_INVALID_PARAMS);
             printf("Usage: dom <R|G|B> <valeur> <fichier.ppm>\n");
             return ERROR;
         }
         
-        char channel = channel_str[0];
-        int value = atoi(value_str);
-        
-        if (channel != 'R' && channel != 'G' && channel != 'B') {
-            fprintf(stderr, "Erreur: Canal doit être R, G ou B\n");
-            return ERROR;
-        }
-        
         Image* img = read_ppm(filename);
         if (img) {
+            char channel = channel_str[0];
+            int value = atoi(value_str);
+            
             if (apply_dominant_color(img, channel, value) == SUCCESS) {
                 char output[MAX_FILENAME_LENGTH];
                 generate_output_filename(filename, "dom", output);
                 if (write_ppm(img, output) == SUCCESS) {
                     printf(MSG_FILE_CREATED, output);
-                }
-            }
-            free_image(img);
-        }
-        return SUCCESS;
-    }
-    
-    // Commande: gris <fichier.ppm>
-    if (strcmp(token, "gris") == 0) {
-        char* filename = strtok(NULL, " ");
-        if (!filename || !validate_ppm_file(filename)) {
-            fprintf(stderr, ERR_INVALID_PARAMS);
-            printf("Usage: gris <fichier.ppm>\n");
-            return ERROR;
-        }
-        
-        Image* img = read_ppm(filename);
-        if (img) {
-            if (convert_to_grayscale(img) == SUCCESS) {
-                char output[MAX_FILENAME_LENGTH];
-                generate_output_filename(filename, "gris", output);
-                if (write_ppm(img, output) == SUCCESS) {
-                    printf(MSG_FILE_CREATED, output);
+                    printf("opération effectuée\n");
                 }
             }
             free_image(img);
@@ -297,7 +287,9 @@ int parse_command(char* command) {
     if (strcmp(token, "neg") == 0) {
         char* input = strtok(NULL, " ");
         char* output = strtok(NULL, " ");
-        
+
+        normalize_path(input);
+        normalize_path(output);
         if (!input || !output || !validate_ppm_file(input) || !validate_ppm_file(output)) {
             fprintf(stderr, ERR_INVALID_PARAMS);
             printf("Usage: neg <fichier_in.ppm> <fichier_out.ppm>\n");
@@ -311,6 +303,7 @@ int parse_command(char* command) {
                 if (create_negative(src, dst) == SUCCESS) {
                     if (write_ppm(dst, output) == SUCCESS) {
                         printf(MSG_FILE_CREATED, output);
+                        printf("opération effectuée\n");
                     }
                 }
                 free_image(dst);
@@ -328,7 +321,9 @@ int parse_command(char* command) {
         char* c1_str = strtok(NULL, " ");
         char* c2_str = strtok(NULL, " ");
         char* output = strtok(NULL, " ");
-        
+
+        normalize_path(filename);
+        normalize_path(output);
         if (!filename || !l1_str || !l2_str || !c1_str || !c2_str || !output ||
             !validate_ppm_file(filename) || !validate_ppm_file(output)) {
             fprintf(stderr, ERR_INVALID_PARAMS);
@@ -347,6 +342,7 @@ int parse_command(char* command) {
             if (result) {
                 if (write_ppm(result, output) == SUCCESS) {
                     printf(MSG_FILE_CREATED, output);
+                    printf("opération effectuée\n");
                 }
                 free_image(result);
             }
@@ -359,7 +355,9 @@ int parse_command(char* command) {
     if (strcmp(token, "fil") == 0) {
         char* input = strtok(NULL, " ");
         char* output = strtok(NULL, " ");
-        
+
+        normalize_path(input);
+        normalize_path(output);
         if (!input || !output || !validate_ppm_file(input) || !validate_ppm_file(output)) {
             fprintf(stderr, ERR_INVALID_PARAMS);
             printf("Usage: fil <fichier_in.ppm> <fichier_out.ppm>\n");
@@ -373,6 +371,7 @@ int parse_command(char* command) {
                 if (apply_median_filter(src, dst) == SUCCESS) {
                     if (write_ppm(dst, output) == SUCCESS) {
                         printf(MSG_FILE_CREATED, output);
+                        printf("opération effectuée\n");
                     }
                 }
                 free_image(dst);
@@ -411,7 +410,7 @@ int main(int argc, char* argv[]) {
     
     // Boucle principale d'interaction
     while (1) {
-        printf("ppmviewer> ");
+        printf("ppmviewer > ");
         fflush(stdout);
         
         if (!fgets(command, MAX_COMMAND_LENGTH, stdin)) {
