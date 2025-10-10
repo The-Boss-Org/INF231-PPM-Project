@@ -135,7 +135,7 @@ ppmviewer> quit
 
 ---
 
-## 🧪 Exemple de test pour `fil` et `cut`
+##  Exemple de test pour `fil` et `cut`
 
 ```text
 ╔══════════════════════════════════════════════════════════════╗
@@ -190,6 +190,6 @@ Astuce: depuis le dossier `ppm-viewer/`, utilisez les chemins `images/...` pour 
 </div>
 **Projet académique** - INF231 : Technique de Conception d'Algorithmes et Structures de Données  
 
-**Coordinateur** : Pr Melatagia Yonta - Université de Yaoundé 1  
+**Coordinateur** : Pr Melatagia - Université de Yaoundé 1  
 
 **Année académique** : 2025-2026
